@@ -74,7 +74,7 @@ Cutline is in early access with Final Cut Pro teams.
 
 | | |
 |---|---|
-| Final Cut Pro (FCPXML 1.8 to 1.15, `.fcpxmld` bundles) | Working. Tested on 42 real exports and validated against Apple's DTDs; import check in Final Cut itself next |
+| Final Cut Pro (FCPXML 1.8 to 1.15, `.fcpxmld` bundles) | Working. Tested on 42 real exports and validated against Apple's DTDs; import check in Final Cut itself still needed: [help test it](CONTRIBUTING.md#test-cutline-in-final-cut) |
 | Premiere Pro XML, EDL, OTIO export | Working |
 | Mac app | Working, unsigned builds |
 | Panel inside Final Cut | Next |

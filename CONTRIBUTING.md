@@ -2,6 +2,20 @@
 
 Thanks for helping. Bug reports with a Final Cut export that shows the problem are the most useful thing you can send: strip anything private from it first, or describe the timeline if you cannot share it.
 
+## Test Cutline in Final Cut
+
+The most useful thing you can do if you have Final Cut Pro. Cutline's FCPXML passes Apple's DTDs and round trips 42 real exports in tests, but nobody has yet confirmed that Final Cut itself imports what Cutline writes. It takes about ten minutes and no media (expect missing media frames; only the edit structure is checked).
+
+```sh
+.venv/bin/python scripts/fcp_proof.py prepare ~/Desktop/cutline-proof
+open -a "Final Cut Pro" ~/Desktop/cutline-proof/cutline-proof-*.fcpxml
+```
+
+1. Import each file into one new library (Final Cut asks where for each file).
+2. Select that library in the sidebar, File > Export XML, save it in `~/Desktop/cutline-proof`.
+3. Run `.venv/bin/python scripts/fcp_proof.py check ~/Desktop/cutline-proof ~/Desktop/cutline-proof/<exported file>`.
+4. Post the output, your Final Cut version and macOS version in the "Final Cut import check" issue. If Final Cut rejects a file, paste its error and try the files in `single/` to find which project fails.
+
 ## Before you open a pull request
 
 - Read [CLAUDE.md](CLAUDE.md): layout, commands and rules. They apply to people and coding agents alike.
