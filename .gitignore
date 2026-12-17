@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+dist/
+target/
+graft/
+.ruff_cache/
+.pytest_cache/
+demo-out/
+server-data/
+build/
+.claude/worktrees/
+
+.ignore
+# Apple's FCPXML DTDs (copyrighted): fetched by scripts/fetch-fcpxml-dtds.sh
+packages/core/tests/fixtures/dtd/

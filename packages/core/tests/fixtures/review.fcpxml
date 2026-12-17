@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+
+<fcpxml version="1.11">
+    <resources>
+        <format id="r1" name="FFVideoFormat1080p24" frameDuration="100/2400s" width="1920" height="1080" colorSpace="1-1-1 (Rec. 709)"/>
+        <asset id="r2" name="A-roll" uid="7A1E2B0C9D8F" start="0s" duration="600s" hasVideo="1" format="r1" hasAudio="1" videoSources="1" audioSources="1" audioChannels="2" audioRate="48000">
+            <media-rep kind="original-media" sig="7A1E2B0C9D8F" src="file:///Volumes/NAS/Phone%20Review/A-roll.mov"/>
+        </asset>
+        <asset id="r3" name="B-roll phone" uid="3B9C1D2E4F5A" start="0s" duration="120s" hasVideo="1" format="r1" videoSources="1">
+            <media-rep kind="original-media" sig="3B9C1D2E4F5A" src="file:///Volumes/NAS/Phone%20Review/B-roll%20phone.mov"/>
+        </asset>
+        <asset id="r4" name="Music bed" uid="C0FFEE123456" start="0s" duration="300s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000">
+            <media-rep kind="original-media" sig="C0FFEE123456" src="file:///Volumes/NAS/Phone%20Review/bed.wav"/>
+        </asset>
+        <effect id="r5" name="Basic Lower Third" uid=".../Titles.localized/Lower Thirds.localized/Basic Lower Third.localized/Basic Lower Third.moti"/>
+        <effect id="r6" name="Cross Dissolve" uid="FxPlug:4731E73A-8DAC-4113-9A30-AE85B1761265"/>
+        <effect id="r7" name="Gaussian Blur" uid="FFGaussianBlur"/>
+        <effect id="r8" name="Color Wheels" uid="FFColorWheels"/>
+    </resources>
+    <library location="file:///Volumes/NAS/Phone%20Review.fcpbundle/">
+        <event name="Phone review" uid="E1E1E1E1">
+            <project name="Review v1" uid="P1P1P1P1" modDate="2026-12-07 10:00:00 -0800">
+                <sequence format="r1" duration="44s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+                    <spine>
+                        <asset-clip ref="r2" offset="0s" name="intro A-roll" start="10s" duration="12s" format="r1" tcFormat="NDF" audioRole="dialogue">
+                            <adjust-volume amount="-2dB"/>
+                            <title ref="r5" lane="1" offset="12s" name="Host lower third" start="3600s" duration="5s">
+                                <param name="Position" key="9999/999166631/999166633/1/100/101" value="-640 -380"/>
+                                <text>
+                                    <text-style ref="ts1">Marques Brownlee</text-style>
+                                </text>
+                                <text-style-def id="ts1">
+                                    <text-style font="Helvetica" fontSize="60" fontColor="1 1 1 1"/>
+                                </text-style-def>
+                            </title>
+                            <asset-clip ref="r4" lane="-1" offset="10s" name="Music bed" start="0s" duration="40s" audioRole="music">
+                                <adjust-volume amount="-12dB"/>
+                            </asset-clip>
+                            <marker start="15s" duration="100/2400s" value="sponsor mention"/>
+                            <keyword start="10s" duration="12s" value="intro"/>
+                        </asset-clip>
+                        <transition name="Cross Dissolve" offset="11s" duration="2s">
+                            <filter-video ref="r6" name="Cross Dissolve"/>
+                        </transition>
+                        <asset-clip ref="r3" offset="12s" name="phone B-roll" start="20s" duration="8s" format="r1" tcFormat="NDF">
+                            <adjust-transform position="10 0" scale="1.1 1.1"/>
+                            <filter-video ref="r8" name="Color Wheels">
+                                <param name="Global" key="1" value="0 0.1"/>
+                            </filter-video>
+                            <filter-video ref="r7" name="Gaussian Blur">
+                                <param name="Amount" key="9999/gaussianBlur/amount" value="12"/>
+                            </filter-video>
+                        </asset-clip>
+                        <gap name="Gap" offset="20s" start="3600s" duration="4s">
+                            <title ref="r5" lane="1" offset="3601s" name="Spec card" start="3600s" duration="3s">
+                                <text>
+                                    <text-style ref="ts1">6.7 inch OLED</text-style>
+                                </text>
+                                <text-style-def id="ts1">
+                                    <text-style font="Helvetica" fontSize="48"/>
+                                </text-style-def>
+                            </title>
+                        </gap>
+                        <asset-clip ref="r2" offset="24s" name="verdict A-roll" start="300s" duration="20s" format="r1" tcFormat="NDF" audioRole="dialogue"/>
+                    </spine>
+                </sequence>
+            </project>
+        </event>
+    </library>
+</fcpxml>

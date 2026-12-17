@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.12 .venv && uv pip install --python .venv -e ".[dev]"
+      - run: .venv/bin/ruff check packages
+      - run: sudo apt-get install -y --no-install-recommends libxml2-utils   # xmllint for DTD validation
+      - uses: actions/cache@v4
+        with:
+          path: packages/core/tests/fixtures/dtd
+          key: fcpxml-dtds-${{ hashFiles('scripts/fetch-fcpxml-dtds.sh') }}
+      - run: ls packages/core/tests/fixtures/dtd/FCPXMLv1_15.dtd || ./scripts/fetch-fcpxml-dtds.sh
+      - run: .venv/bin/pytest -q packages
+        env:
+          CUTLINE_FCPXML_DTD_DIR: packages/core/tests/fixtures/dtd
+
+  desktop:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/desktop/package-lock.json
+      - run: npm ci
+      - run: npm run build
