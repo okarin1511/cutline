@@ -121,6 +121,8 @@ def _sentence(o: Op, rate: float) -> str:
     kind, name = o["op"], o["name"] or "clip"
     if kind == "clip_trimmed":
         delta = (o["old"]["dur"] - o["new"]["dur"]) / rate
+        if delta == 0:  # same length, different source in: a slip
+            return f"slipped {name} by {abs(o['new']['in'] - o['old']['in']) / rate:.1f}s"
         return f"trimmed {name} by {abs(delta):.1f}s" if delta > 0 else f"extended {name} by {abs(delta):.1f}s"
     if kind == "gain_changed":
         d = (o["new"] or 0) - (o["old"] or 0)
