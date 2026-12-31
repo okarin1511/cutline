@@ -158,6 +158,14 @@ def test_diff_trim_in_and_out() -> None:
     assert o["op"] == "clip_trimmed" and o["old"] == {"in": 0, "out": 48, "dur": 48} and o["new"]["in"] == 12
 
 
+def test_summary_slip_keeps_duration() -> None:
+    a, b = base(), base()
+    find(b, "a").start = 12  # 0.5s at 24fps, same duration
+    (o,) = diff(a, b)
+    assert o["op"] == "clip_trimmed" and o["old"]["dur"] == o["new"]["dur"]
+    assert summary(diff(a, b)) == "Slipped a by 0.5s"
+
+
 def test_diff_trim_does_not_report_ripple_as_move() -> None:
     a, b = base(), base()
     find(b, "a").dur = 24
